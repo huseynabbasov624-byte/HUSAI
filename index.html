@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSAI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;border-bottom:1px solid #eee}
+h1{color:#d71920;margin:0;font-size:32px}
+#chat{height:72vh;overflow-y:auto;padding:18px}
+.msg{padding:13px 16px;margin:12px 0;border-radius:15px;max-width:85%;line-height:1.5}
+.user{background:#f0f0f0;margin-left:auto}
+.bot{background:#fff0f0;margin-right:auto}
+footer{position:fixed;bottom:0;width:100%;padding:12px;background:white;display:flex;gap:8px;border-top:1px solid #ddd}
+input{flex:1;padding:15px;border:1px solid #ccc;border-radius:25px;font-size:16px;min-width:0}
+button{background:#d71920;color:white;border:0;border-radius:25px;padding:0 20px;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>☾ HUSAI ★</h1>
+<p>Azerbaycan yapımı yapay zekâ</p>
+</header>
+
+<div id="chat">
+<div class="msg bot">Selam! Ben Azerbaycan yapımı bir yapay zekâyım! Sana nasıl yardımcı olabilirim?</div>
+</div>
+
+<footer>
+<input id="message" placeholder="HUSAI'ye mesaj yaz...">
+<button onclick="send()">Gönder</button>
+</footer>
+
+<script>
+function send(){
+let input=document.getElementById("message");
+let value=input.value.trim();
+if(!value)return;
+
+let chat=document.getElementById("chat");
+
+let user=document.createElement("div");
+user.className="msg user";
+user.textContent=value;
+chat.appendChild(user);
+
+let bot=document.createElement("div");
+bot.className="msg bot";
+bot.textContent="HUSAI henüz yapay zekâ bağlantısına sahip değil. Bu bağlantıyı birazdan kuracağız!";
+chat.appendChild(bot);
+
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
